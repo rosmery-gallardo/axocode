@@ -35,14 +35,34 @@ const LINEAS=[
     "sub": "Todo el nivel básico junto"
    },
    {
+    "id": "phpform",
+    "n": "Formularios y sesiones",
+    "sub": "$_POST, cookies y XSS"
+   },
+   {
     "id": "phpclases",
     "n": "PHP con clases",
     "sub": "La base de Laravel y Drupal"
    },
    {
+    "id": "phpoop2",
+    "n": "Contratos y piezas",
+    "sub": "Interfaces, traits y enums"
+   },
+   {
     "id": "servidor",
     "n": "Servidor",
     "sub": "Peticiones, base de datos y seguridad"
+   },
+   {
+    "id": "phppdo",
+    "n": "PHP y la base de datos",
+    "sub": "PDO, prepare y fetch"
+   },
+   {
+    "id": "composer",
+    "n": "Composer y namespaces",
+    "sub": "Paquetes y archivos en orden"
    },
    {
     "id": "cms",
@@ -63,6 +83,26 @@ const LINEAS=[
     "id": "eloquent",
     "n": "Laravel: datos y API",
     "sub": "Migraciones, modelos y JSON"
+   },
+   {
+    "id": "apirest",
+    "n": "Diseñar una API REST",
+    "sub": "Rutas, códigos y permisos"
+   },
+   {
+    "id": "phptest",
+    "n": "Tests en PHP",
+    "sub": "PHPUnit y Laravel"
+   },
+   {
+    "id": "laravel2",
+    "n": "Laravel en un proyecto real",
+    "sub": "Permisos, colas y tokens"
+   },
+   {
+    "id": "solid",
+    "n": "Código que se deja cambiar",
+    "sub": "SOLID e inyección"
    }
   ],
   "niv": [
@@ -79,7 +119,7 @@ const LINEAS=[
    },
    {
     "n": "Intermedio",
-    "k": 4,
+    "k": 8,
     "t": "Agenda con base de datos",
     "pasos": [
      "Crea una tabla contactos con nombre y correo.",
@@ -90,7 +130,7 @@ const LINEAS=[
    },
    {
     "n": "Pro",
-    "k": 2,
+    "k": 6,
     "t": "API de notas en Laravel",
     "pasos": [
      "Crea el modelo Nota con su migración.",
@@ -117,6 +157,11 @@ const LINEAS=[
     "sub": "Elegir un camino"
    },
    {
+    "id": "elegir",
+    "n": "Elegir: switch y ternario",
+    "sub": "Otras formas de decidir"
+   },
+   {
     "id": "bucles",
     "n": "Bucles",
     "sub": "Repetir sin copiar"
@@ -132,6 +177,11 @@ const LINEAS=[
     "sub": "Listas y recorridos"
    },
    {
+    "id": "ordenar",
+    "n": "Ordenar y buscar en listas",
+    "sub": "sort, some, slice y splice"
+   },
+   {
     "id": "funciones",
     "n": "Funciones",
     "sub": "Entra algo, sale algo"
@@ -140,6 +190,16 @@ const LINEAS=[
     "id": "objetos",
     "n": "Objetos",
     "sub": "Datos reales: filtrar y sumar"
+   },
+   {
+    "id": "copiar",
+    "n": "Copiar y desmontar",
+    "sub": "... y desestructuración"
+   },
+   {
+    "id": "sets",
+    "n": "Set y Map",
+    "sub": "Sin repetidos y con claves"
    },
    {
     "id": "clases",
@@ -152,9 +212,19 @@ const LINEAS=[
     "sub": "Que la página responda"
    },
    {
+    "id": "guardar",
+    "n": "Guardar en el navegador",
+    "sub": "JSON y localStorage"
+   },
+   {
     "id": "closures",
     "n": "Ámbito y this",
     "sub": "Scope, closures y this"
+   },
+   {
+    "id": "errores",
+    "n": "Cuando algo falla",
+    "sub": "try, catch, throw y finally"
    },
    {
     "id": "async",
@@ -162,15 +232,35 @@ const LINEAS=[
     "sub": "Esperar sin bloquear"
    },
    {
+    "id": "modulos",
+    "n": "Módulos",
+    "sub": "import y export"
+   },
+   {
+    "id": "regex",
+    "n": "Expresiones regulares",
+    "sub": "Buscar patrones en textos"
+   },
+   {
+    "id": "algoritmos",
+    "n": "Pensar en rápido",
+    "sub": "Coste, búsqueda y recursión"
+   },
+   {
     "id": "typescript",
     "n": "TypeScript",
     "sub": "JavaScript con cinturón"
+   },
+   {
+    "id": "tsavanzado",
+    "n": "TypeScript con soltura",
+    "sub": "Interfaces, uniones y utilidades"
    }
   ],
   "niv": [
    {
     "n": "Básico",
-    "k": 7,
+    "k": 9,
     "t": "Calculadora de notas",
     "pasos": [
      "Guarda 5 notas en un array de objetos.",
@@ -181,7 +271,7 @@ const LINEAS=[
    },
    {
     "n": "Intermedio",
-    "k": 4,
+    "k": 9,
     "t": "Buscador en directo",
     "pasos": [
      "Pide una lista a una API pública con fetch.",
@@ -192,13 +282,105 @@ const LINEAS=[
    },
    {
     "n": "Pro",
-    "k": 1,
+    "k": 4,
     "t": "Pásalo a TypeScript",
     "pasos": [
      "Coge tu buscador y cámbialo a archivos .ts.",
      "Define una interfaz para los datos.",
      "Quita todos los any.",
      "Comprueba lo que llega de la API antes de usarlo."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sql",
+  "n": "SQL y bases de datos",
+  "de": "Consultas, tablas y diseño",
+  "p": [
+   {
+    "id": "sqlselect",
+    "n": "SELECT: pedir datos",
+    "sub": "Columnas, tabla y filtro"
+   },
+   {
+    "id": "sqlwhere",
+    "n": "WHERE: filtrar bien",
+    "sub": "AND, OR, LIKE y NULL"
+   },
+   {
+    "id": "sqlorden",
+    "n": "Ordenar y limitar",
+    "sub": "ORDER BY, LIMIT y OFFSET"
+   },
+   {
+    "id": "sqlgroup",
+    "n": "Contar y agrupar",
+    "sub": "COUNT, SUM y GROUP BY"
+   },
+   {
+    "id": "sqljoin",
+    "n": "JOIN: unir tablas",
+    "sub": "INNER, LEFT y ON"
+   },
+   {
+    "id": "sqlcambios",
+    "n": "Añadir, cambiar y borrar",
+    "sub": "INSERT, UPDATE y DELETE"
+   },
+   {
+    "id": "sqltablas",
+    "n": "Diseñar tablas",
+    "sub": "Claves, tipos y relaciones"
+   },
+   {
+    "id": "sqlsub",
+    "n": "Consultas dentro de otras",
+    "sub": "Subconsultas, WITH y OVER"
+   },
+   {
+    "id": "sqlindices",
+    "n": "Consultas rápidas",
+    "sub": "Índices y EXPLAIN"
+   },
+   {
+    "id": "sqltrans",
+    "n": "Transacciones",
+    "sub": "Todo o nada"
+   }
+  ],
+  "niv": [
+   {
+    "n": "Básico",
+    "k": 3,
+    "t": "Tu lista de la compra",
+    "pasos": [
+     "Crea una tabla productos con nombre, precio y sección.",
+     "Añade 10 productos.",
+     "Saca los 3 más caros.",
+     "Busca los que no tienen sección."
+    ]
+   },
+   {
+    "n": "Intermedio",
+    "k": 4,
+    "t": "Gastos por persona",
+    "pasos": [
+     "Dibuja en papel las tablas personas y gastos.",
+     "Créalas con su clave foránea.",
+     "Saca el total de cada persona.",
+     "Encuentra a quien no ha gastado nada."
+    ]
+   },
+   {
+    "n": "Pro",
+    "k": 3,
+    "t": "Hazla volar",
+    "pasos": [
+     "Rellena la tabla con miles de filas.",
+     "Mira una búsqueda con EXPLAIN.",
+     "Crea un índice y vuelve a mirar.",
+     "Mueve un gasto de una persona a otra dentro de una transacción."
     ]
    }
   ]

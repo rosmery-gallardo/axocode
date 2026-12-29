@@ -1,7 +1,9 @@
 // Formato nuevo de cada parada, paradas de PHP básico y organización por niveles.
 // cu/pr: pregunta, opciones (la PRIMERA es la correcta) y explicación · lo: logro · tru: trucos
 // n: dificultad de cada ejercicio (1 fácil, 2 medio, 3 reto) · tr: truco que sale si falla ('-' ninguno) · pi: pistas
-const {PARADAS}=require('./datos2.js');
+const {PARADAS}=require('./datos2.js'),{lista}=require('./ayuda.js');
+// Las paradas nuevas van en contenido/lineas/, un archivo por línea, con todos sus datos juntos.
+const MAS=['php','javascript','sql'].flatMap(f=>require('./lineas/'+f+'.js').map(lista));
 const NUEVAS=[
 {id:'phpvars',n:'PHP: variables',sub:'Guardar datos con $',php:1,idea:'En PHP toda variable empieza por $. No hace falta let: al guardar algo, ya existe.',
 tr:{c:['$nombre = "Ana";','$puntos = 5;','$puntos = $puntos + 3;','echo $nombre . ": " . $puntos;'],
@@ -99,7 +101,7 @@ usuarios:{cu:['¿Cómo se llaman las puertas que no sabes si empujar o tirar?',[
 arquitectura:{cu:['¿De qué año es el icono de menú de tres rayas?',['1981','2008','2015'],'Lo dibujó Norm Cox para el Xerox Star, décadas antes de los móviles.'],pr:['¿Con qué se suele agrupar la lejía?',['Con nada de comer','Con la leche','Con el pan']],lo:'Ya sabes ordenar un menú como piensa la gente.',tru:['Tu menú no es el organigrama de la empresa: nadie busca «Área 3».','Card sorting hace los cajones. Tree testing comprueba si encuentras los calcetines.','El wireframe es el plano del piso: aún no se elige el sofá.'],n:'22112',tr:'11-02',pi:['Abierto: no hay grupos hechos.','Solo tienes el árbol del menú.','Como en Hansel y Gretel.','¿Qué palabra usaría tu madre?','Todavía no hay colores.']},
 evaluar:{cu:['Según Jakob Nielsen, ¿cuántas personas bastan para ver la mayoría de los problemas de uso?',['5','50','500'],'Con 5 calculó que aparece cerca del 85 %. Mejor varios tests pequeños que uno enorme.'],pr:['La persona duda. ¿Qué haces?',['Observar sin ayudar','Decirle dónde pulsar','Cambiar de tarea']],lo:'Ya sabes probar un diseño sin estropear la prueba.',tru:['En un test, tú eres un jarrón: miras y callas.','Un color solo no habla: ponle también un texto.','Guardar sin avisar es hablar con quien no contesta.'],n:'21122',tr:'0-2-1',pi:['No le des la respuesta: te interesa su duda.','No participan usuarios.','La app te dice qué está pasando.','Es un número con decimal.','¿Y si alguien no distingue ese color?']}};
 
-const P=[...NUEVAS,...PARADAS],B=Object.fromEntries(P.map(p=>[p.id,p]));
+const P=[...NUEVAS,...PARADAS,...MAS],B=Object.fromEntries(P.map(p=>[p.id,p]));
 // Otros órdenes que también son correctos en los ejercicios de ordenar (posiciones de c).
 B.cms.ex[4].alt=[[1,0,2,3],[0,1,3,2],[1,0,3,2],[1,3,0,2]];B.drupal.ex[4].alt=[[0,1,3,2]];B.dom.ex[4].alt=[[0,2,1]];
 Object.assign(B.php,{n:'PHP: repaso',sub:'Todo el nivel básico junto'});
@@ -114,12 +116,16 @@ const L=(id,n,de,...niv)=>({id,n,de,p:niv.flatMap(v=>v[0]),niv:niv.map(([p,t,...
 const LINEAS=[
 L('php','PHP y back-end','Desarrollo back-end',
  [['phpvars','phpif','phpfor','phparr','phpfun','php'],'El ticket de la compra','Guarda 4 productos con su precio en un array.','Suma el total con foreach.','Haz una función que aplique un descuento si pasa de 50.','Muestra el ticket, línea a línea.'],
- [['phpclases','servidor','cms','drupal'],'Agenda con base de datos','Crea una tabla contactos con nombre y correo.','Haz un formulario que añada contactos.','Guárdalos con prepare y execute.','Muestra la lista ordenada por nombre.'],
- [['laravel','eloquent'],'API de notas en Laravel','Crea el modelo Nota con su migración.','Haz las rutas para listar, crear y borrar.','Valida lo que llega y responde con el código correcto.','Escribe un test que cree una nota.']),
+ [['phpform','phpclases','phpoop2','servidor','phppdo','composer','cms','drupal'],'Agenda con base de datos','Crea una tabla contactos con nombre y correo.','Haz un formulario que añada contactos.','Guárdalos con prepare y execute.','Muestra la lista ordenada por nombre.'],
+ [['laravel','eloquent','apirest','phptest','laravel2','solid'],'API de notas en Laravel','Crea el modelo Nota con su migración.','Haz las rutas para listar, crear y borrar.','Valida lo que llega y responde con el código correcto.','Escribe un test que cree una nota.']),
 L('js','JavaScript','JavaScript I, II y para programadores',
- [['variables','condiciones','bucles','texto','arrays','funciones','objetos'],'Calculadora de notas','Guarda 5 notas en un array de objetos.','Calcula la media con una función.','Saca la mejor nota.','Muestra cuántas están aprobadas.'],
- [['clases','dom','closures','async'],'Buscador en directo','Pide una lista a una API pública con fetch.','Píntala en la página.','Filtra mientras escribes.','Muestra un mensaje si la red falla.'],
- [['typescript'],'Pásalo a TypeScript','Coge tu buscador y cámbialo a archivos .ts.','Define una interfaz para los datos.','Quita todos los any.','Comprueba lo que llega de la API antes de usarlo.']),
+ [['variables','condiciones','elegir','bucles','texto','arrays','ordenar','funciones','objetos'],'Calculadora de notas','Guarda 5 notas en un array de objetos.','Calcula la media con una función.','Saca la mejor nota.','Muestra cuántas están aprobadas.'],
+ [['copiar','sets','clases','dom','guardar','closures','errores','async','modulos'],'Buscador en directo','Pide una lista a una API pública con fetch.','Píntala en la página.','Filtra mientras escribes.','Muestra un mensaje si la red falla.'],
+ [['regex','algoritmos','typescript','tsavanzado'],'Pásalo a TypeScript','Coge tu buscador y cámbialo a archivos .ts.','Define una interfaz para los datos.','Quita todos los any.','Comprueba lo que llega de la API antes de usarlo.']),
+L('sql','SQL y bases de datos','Consultas, tablas y diseño',
+ [['sqlselect','sqlwhere','sqlorden'],'Tu lista de la compra','Crea una tabla productos con nombre, precio y sección.','Añade 10 productos.','Saca los 3 más caros.','Busca los que no tienen sección.'],
+ [['sqlgroup','sqljoin','sqlcambios','sqltablas'],'Gastos por persona','Dibuja en papel las tablas personas y gastos.','Créalas con su clave foránea.','Saca el total de cada persona.','Encuentra a quien no ha gastado nada.'],
+ [['sqlsub','sqlindices','sqltrans'],'Hazla volar','Rellena la tabla con miles de filas.','Mira una búsqueda con EXPLAIN.','Crea un índice y vuelve a mirar.','Mueve un gasto de una persona a otra dentro de una transacción.']),
 L('angular','Angular','Frameworks y front-end avanzado',
  [['componentes','servicios'],'Lista de tareas','Crea un componente para la lista y otro para la tarea.','Pasa cada tarea con un input.','Avisa al padre al marcarla con un output.','Mueve los datos a un servicio.'],
  [['rutas','rxjs'],'Lista con detalle','Añade una ruta para ver una sola tarea.','Carga esa página solo cuando se visite.','Pon un buscador con debounceTime y switchMap.'],

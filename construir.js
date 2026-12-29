@@ -5,8 +5,8 @@ const claude=process.argv[2]=='claude',D=path.resolve(claude?process.argv[3]:'do
 fs.rmSync(D,{recursive:true,force:true});
 const tema=lee('fuente/estilo/tema.css'),color=n=>tema.match(new RegExp('--'+n+':(#\\w+)'))[1];
 // Contenido: un índice ligero y un archivo por línea, que se pide cuando hace falta
-const B=Object.fromEntries(P.map(p=>[p.id,p]));
-for(const l of L)pon(`l/${l.id}.json`,'[\n'+l.p.map(i=>{const{id,idea,tr,ex,ca,cu,pr,logro,tru,or,corto}=B[i];return JSON.stringify({id,idea,cu,pr,logro,tru,or,corto,tr,ex:ex.map(({q,t,c,o,a,f,w,pre,nv,tr,pi,alt})=>({t,nv,q,c,o,a,f,w,pre,alt,tr,pi})),ca})}).join(',\n')+'\n]');
+const B=Object.fromEntries(P.map(p=>[p.id,p])),TABLAS=require('./contenido/tablas.js'),tablas=n=>n&&n.map(x=>({n:x,...TABLAS[x]}));
+for(const l of L)pon(`l/${l.id}.json`,'[\n'+l.p.map(i=>{const{id,idea,tr,ex,ca,cu,pr,logro,tru,or,corto,tb}=B[i];return JSON.stringify({id,idea,cu,pr,logro,tru,or,corto,tb:tablas(tb),tr,ex:ex.map(({q,t,c,o,a,f,w,pre,nv,tr,pi,alt,tb})=>({t,nv,q,c,o,a,f,w,pre,alt,tr,pi,tb:tablas(tb)})),ca})}).join(',\n')+'\n]');
 pon('indice.js','const LINEAS='+JSON.stringify(L.map(l=>({...l,p:l.p.map(i=>({id:i,n:B[i].n,sub:B[i].sub}))})),null,1)+';\n');
 // Estilo: tema.css + estilos.css en un solo archivo, sin comentarios
 pon('estilo.css',((claude?'':lee('fuente/fuentes/fuentes.css').replace(/url\(["']?(?:\.\/)?/g,m=>m+'fuentes/'))+tema+lee('fuente/estilo/estilos.css')).replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*\n/g,'\n'));

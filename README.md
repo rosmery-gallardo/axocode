@@ -6,7 +6,7 @@ App para repasar programación web en ratos cortos. Cada tema es una parada de u
 
 <img src="imagenes/captura.png" alt="Pantalla de inicio de AxoCode: próxima parada, botón Subir al bus y líneas de estudio" width="300">
 
-**6 líneas, 44 paradas, 233 ejercicios y 133 tarjetas**, por niveles (básico, intermedio y pro): PHP y back-end, JavaScript, Angular, HTML y CSS, Git y herramientas, y diseño. En camino: SQL, Python, Java y C#.
+**7 líneas, 72 paradas, 398 ejercicios y 217 tarjetas**, por niveles (básico, intermedio y pro): PHP y back-end, JavaScript, SQL, Angular, HTML y CSS, Git y herramientas, y diseño. En camino: Python, Java y C#.
 
 ## Dónde se cambia cada cosa
 
@@ -15,6 +15,8 @@ App para repasar programación web en ratos cortos. Cada tema es una parada de u
 | Un color, una letra, un tamaño o una esquina | `fuente/estilo/tema.css` |
 | El logo, la señal, la bandera o los iconos | `imagenes/` |
 | Una pregunta o una respuesta | `contenido/datos.js`, `contenido/datos2.js` |
+| Una parada nueva (PHP, JavaScript o SQL) | `contenido/lineas/` |
+| Las tablas de ejemplo de SQL | `contenido/tablas.js` |
 | Pistas, trucos, curiosidades, niveles y mini proyectos | `contenido/niveles.js` |
 | La forma de una pieza (botón, tarjeta, chat) | `fuente/estilo/estilos.css` |
 | Cómo funciona la app | `fuente/app.js`, `fuente/reportes.js` |
@@ -22,7 +24,7 @@ App para repasar programación web en ratos cortos. Cada tema es una parada de u
 Después, desde la carpeta del proyecto:
 
 1. `node pruebas/estilo.js` avisa si hay un color o un tamaño escrito fuera de `tema.css`.
-2. `node pruebas/comprobar.js` ejecuta el código de los ejercicios y compara las respuestas. Necesita Node 22, PHP y `npm i --no-save rxjs`.
+2. `node pruebas/comprobar.js` ejecuta el código de los ejercicios (JavaScript, TypeScript, PHP y SQL) y compara las respuestas. Necesita Node 22, PHP y `npm i --no-save rxjs`.
 3. `node construir.js` genera la app en `docs/`, que es lo que publica GitHub Pages. No edites `docs/` a mano.
 
 ## Cómo está hecha

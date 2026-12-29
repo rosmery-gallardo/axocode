@@ -40,8 +40,10 @@ const withLines=async(ls,f)=>{const need=ls.filter(l=>!l.ready);if(need.length){
 // Con la primera pantalla ya lista, baja el resto poco a poco para que un túnel no te corte.
 const ahead=async()=>{const m=LINEAS.find(l=>l.id==S.line);for(const l of [m,...LINEAS.filter(l=>l!=m)])try{await load(l);l.ready=1}catch(e){return}};
 
-const hl=s=>{const R=/(`[^`]*`|"[^"]*"|'[^']*')|(\b\d+(?:\.\d+)?\b)|(___)|(\b(?:let|const|if|else|for|while|of|function|return|echo|foreach|as|int|exit|SELECT|FROM|WHERE|ORDER BY|true|false|null)\b)/g;let o='',l=0,m;while(m=R.exec(s)){o+=esc(s.slice(l,m.index));const g=m[1]?'s':m[2]?'n':m[3]?'gap':'k';o+=g=='s'&&m[0].includes('___')?m[0].split('___').map(x=>`<span class="s">${esc(x)}</span>`).join('<span class="gap">?</span>'):`<span class="${g}">${g=='gap'?'?':esc(m[0])}</span>`;l=R.lastIndex}return o+esc(s.slice(l))};
+const hl=s=>{const R=/(`[^`]*`|"[^"]*"|'[^']*')|(\b\d+(?:\.\d+)?\b)|(___)|(\b(?:let|const|if|else|for|while|of|function|return|echo|foreach|as|int|exit|true|false|null|switch|case|default|break|try|catch|finally|throw|new|class|import|export|from|type|interface|enum|trait|public|private|static|abstract|implements|extends|use|namespace|async|await|SELECT|DISTINCT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|ORDER|GROUP|BY|HAVING|DESC|ASC|LIMIT|OFFSET|LEFT|JOIN|ON|AS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|INDEX|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|WITH|EXISTS|OVER|BEGIN|COMMIT|ROLLBACK|EXPLAIN)\b)/g;let o='',l=0,m;while(m=R.exec(s)){o+=esc(s.slice(l,m.index));const g=m[1]?'s':m[2]?'n':m[3]?'gap':'k';o+=g=='s'&&m[0].includes('___')?m[0].split('___').map(x=>`<span class="s">${esc(x)}</span>`).join('<span class="gap">?</span>'):`<span class="${g}">${g=='gap'?'?':esc(m[0])}</span>`;l=R.lastIndex}return o+esc(s.slice(l))};
 const code=(t,on)=>`<pre class="code">${(Array.isArray(t)?t:t.split('\n')).map((l,i)=>`<span class="${i===on?'on':''}">${hl(l)||' '}</span>`).join('')}</pre>`;
+// Tablas de ejemplo de SQL, encima del código.
+const tablas=x=>(x||[]).map(({n,col,filas})=>`<div class="tabla"><table><caption>${esc(n)}</caption><thead><tr>${col.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f=>`<tr>${f.map(v=>v===null?'<td class="nulo">NULL</td>':`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
 const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const left=l=>l.p.find(p=>!S.done[p.id]),next=()=>left(LINEAS.find(l=>l.id==S.line)||LINEAS[0])||LINEAS.map(left).find(Boolean)||null,sid=k=>k.slice(0,k.lastIndexOf('-')),DAY=864e5,GAP=[1,3,7,21,60];
 // Repaso espaciado: k = nivel, d = cuándo toca. Fallar vuelve al principio; acertar aleja la siguiente fecha.
@@ -63,7 +65,7 @@ function home(){
 $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [li,k]=(b.dataset.ex||b.dataset.mini||'').split('|'),l=li&&LINEAS.find(x=>x.id==li);if(b.dataset.ex)return exam(l,+k);if(b.dataset.mini)return mini(l,+k);{const p=BY[b.dataset.p];S.line=p.l.id;S.cur=null;save(1);learn(p)}};
 $('exit').onclick=()=>{home()};
 // Cada pantalla tiene un título propio y recibe el foco, para teclado y lector de pantalla.
-const reach=()=>document.querySelectorAll('#stage pre.code').forEach(e=>{if(e.scrollWidth>e.clientWidth)e.tabIndex=0}); // código ancho: se desplaza con el teclado
+const reach=()=>document.querySelectorAll('#stage pre.code,#stage .tabla').forEach(e=>{if(e.scrollWidth>e.clientWidth)e.tabIndex=0}); // código ancho: se desplaza con el teclado
 // La bandera avisa de un error en lo que hay en pantalla: m = [qué es, cómo volver].
 const deParada=(p,volver)=>{const{id,n,sub,idea,cu,pr,logro,tru,tr,ca}=p;return[{ref:id,titulo:n,datos:{sub,idea,curiosidad:cu,prediccion:pr,logro,trucos:tru,codigo:tr.c,pasos:tr.st,tarjetas:ca}},volver]};
 const deEjercicio=(e,volver)=>{const{p,id,nv,tr,...datos}=e;return[{ref:id,titulo:p.n,datos:{...datos,truco:p.tru?.[tr]}},volver]};
@@ -81,7 +83,7 @@ const pick=(t,h,o,f,marca)=>{const m=mix(o.map((_,i)=>i));$('stage').onclick=nul
 function curio(p){show(false);bar(0,1);$('count').textContent='';foot('',0,'<button class="skip" id="sk">Ir directa a la parada</button>');
  pick(p.n+': ¿sabías que…?',strip(p,0)+`<p class="kind">¿Sabías que…?</p><h2>${esc(p.cu.q)}</h2><p>Elige una. La respuesta te espera al final de la parada.</p>`,p.cu.o,i=>{G[p.id]={cu:i};guess(p)},deParada(p,()=>curio(p)));$('sk').onclick=()=>guess(p)}
 function guess(p){foot('',0,'<button class="skip" id="sk">Prefiero verlo directamente</button>');G[p.id]??={};
- pick(p.n+': predecir',strip(p,0)+`<h2>${esc(p.pr.q)}</h2>${code(p.tr.c)}<p>Aquí fallar no cuenta.</p>`,p.pr.o,i=>{G[p.id].pr=i;learn(p,0)},deParada(p,()=>guess(p)));$('sk').onclick=()=>learn(p,0)}
+ pick(p.n+': predecir',strip(p,0)+`<h2>${esc(p.pr.q)}</h2>${tablas(p.tb)}${code(p.tr.c)}<p>Aquí fallar no cuenta.</p>`,p.pr.o,i=>{G[p.id].pr=i;learn(p,0)},deParada(p,()=>guess(p)));$('sk').onclick=()=>learn(p,0)}
 function energy(p){bar(0,1);$('count').textContent='';$('stage').onclick=null;$('stage').innerHTML=strip(p,2)+'<h2>¿Cómo vas hoy?</h2><p>Las dos opciones cuentan igual.</p>';
  foot('Voy bien: '+p.ex.length+' ejercicios',()=>play(p),`<button class="alt" id="sk">Hoy voy justa: ${p.corto.length} ejercicios</button>`);$('sk').onclick=()=>play(p,null,p.corto);title(p.n+': elige cuántos ejercicios')}
 
@@ -94,7 +96,7 @@ function learn(p,i=-1){
  const [ln,v,note,out,ptr,see]=st[i],prev=i?st[i-1][1]:{};
  const boxes=Object.entries(v).map(([k,x])=>`<div class="box ${JSON.stringify(prev[k])!==JSON.stringify(x)?'new':''}"><span>${esc(k)}</span><div>${(Array.isArray(x)?x:[x]).map((y,j)=>`<i class="${Array.isArray(x)&&j===ptr?'p':''}">${esc(y===true?'sí':y===false?'no':y)}</i>`).join('')}</div></div>`).join('');
  const last=i==st.length-1,g=G[p.id]?.pr,said=last&&g!=null?`<div class="${g?'truco':'fb y'}"><b>${g?'Dijiste '+esc(p.pr.o[g])+'. Casi':'Dijiste '+esc(p.pr.o[0])+'. ¡Eso es!'}</b><p>${g?'Bien por probar: ahora se te quedará mejor.':'Lo has visto antes de ejecutarlo.'}</p></div>`:'';
- $('stage').innerHTML=`${strip(p,1)}<p class="kind">Paso ${i+1} de ${st.length}</p>${code(c,ln)}<h2 class="pregunta">${esc(note)}</h2>${see?`<div class="see">${see}</div>`:''}<div class="vars">${boxes}</div>${out?`<div class="scr">En pantalla: <b>${esc(out)}</b></div>`:''}${said}`;
+ $('stage').innerHTML=`${strip(p,1)}<p class="kind">Paso ${i+1} de ${st.length}</p>${i?'':tablas(p.tb)}${code(c,ln)}<h2 class="pregunta">${esc(note)}</h2>${see?`<div class="see">${see}</div>`:''}<div class="vars">${boxes}</div>${out?`<div class="scr">${p.l.id=='sql'?'Resultado':'En pantalla'}: <b>${esc(out)}</b></div>`:''}${said}`;
  foot(last?'Ahora tú':'Siguiente línea',()=>last?(p.pr?energy(p):play(p)):learn(p,i+1),i?'<button class="skip" id="bk">Volver un paso</button>':'');if(i)$('bk').onclick=()=>learn(p,i-1);title(`${p.n}: ver, paso ${i+1} de ${st.length}`,deParada(p,()=>learn(p,i)));
 }
 
@@ -118,7 +120,7 @@ function run(Q,rev,fin){
  const e=EX[Q.q[Q.i]];if(!e){Q.i++;return run(Q,rev,fin)}
  const again=Q.re.includes(e.id)&&Q.q.indexOf(e.id)<Q.i;bar(Q.i,Q.q.length);
  let done=false;const T=`${rev?'Repaso':Q.ex?'Prueba de nivel':e.p.n+': practicar'}, ejercicio ${Q.i+1} de ${Q.q.length}`;
- const H=(rev||Q.ex?'':strip(e.p,2))+`<p class="kind">${again?'Otra vez: ':''}${KIND[e.t]}${e.nv?` <span class="nv n${e.nv}">${NV[e.nv]}</span>`:''}</p>`+(e.q?`<h2 class="pregunta">${em(e.q)}</h2>`:'')+(e.pi?'<p class="pista" id="pi" role="status" hidden></p>':'');let hint=false;
+ const H=(rev||Q.ex?'':strip(e.p,2))+`<p class="kind">${again?'Otra vez: ':''}${e.t=='out'&&e.p.l.id=='sql'?'¿Qué devuelve la consulta?':KIND[e.t]}${e.nv?` <span class="nv n${e.nv}">${NV[e.nv]}</span>`:''}</p>`+(e.q?`<h2 class="pregunta">${em(e.q)}</h2>`:'')+(e.t=='quiz'?'':tablas(e.tb||e.p.tb))+(e.pi?'<p class="pista" id="pi" role="status" hidden></p>':'');let hint=false;
  const skip=()=>`<button class="skip" id="sk">${e.pi&&!hint?'Dame una pista':'No lo sé, enséñamelo'}</button>`;
  const help=f=>{const go=()=>{$('sk').onclick=()=>{if(e.pi&&!hint){hint=true;$('sk').textContent='No lo sé, enséñamelo'}else return f();$('pi').textContent='Pista: '+e.pi;$('pi').hidden=false}};go();if(hint&&$('pi')){$('pi').textContent='Pista: '+e.pi;$('pi').hidden=false}};
  const grade=(ok,extra='')=>{if(done)return;done=true;

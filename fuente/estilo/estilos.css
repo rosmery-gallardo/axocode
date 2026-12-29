@@ -178,3 +178,10 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 var(--marcador)}
 .estado.propuesto{background:var(--accion);color:var(--oscuro)}
 .estado.aplicado{background:var(--bien-fondo)}
 
+
+/* Tablas de ejemplo (SQL) */
+.tabla{overflow-x:auto;margin:0 0 12px}
+.tabla table{border-collapse:collapse;font-family:var(--letra-codigo);font-size:var(--t-mini)}
+.tabla caption{text-align:left;font-weight:500;color:var(--texto-suave);padding-bottom:4px}
+.tabla th,.tabla td{text-align:left;padding:2px 14px 2px 0;border-bottom:1px solid var(--borde);white-space:nowrap}
+.tabla .nulo{color:var(--texto-suave);font-style:italic}
