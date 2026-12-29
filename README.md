@@ -2,6 +2,10 @@
 
 App para repasar programación web en ratos cortos. Cada tema es una parada de unos 4 minutos: predices qué hará el código, lo ves ejecutarse paso a paso, practicas de fácil a reto y te llevas un truco para recordarlo.
 
+**[Probar la app](https://rosmery-gallardo.github.io/axocode/)**
+
+<img src="imagenes/captura.png" alt="Pantalla de inicio de AxoCode: próxima parada, botón Subir al bus y líneas de estudio" width="300">
+
 **6 líneas, 44 paradas, 233 ejercicios y 133 tarjetas**, por niveles (básico, intermedio y pro): PHP y back-end, JavaScript, Angular, HTML y CSS, Git y herramientas, y diseño. En camino: SQL, Python, Java y C#.
 
 ## Dónde se cambia cada cosa
@@ -29,6 +33,8 @@ Después, desde la carpeta del proyecto:
 - Repaso espaciado: lo acertado vuelve a los 1, 3, 7, 21 y 60 días.
 - El progreso y las banderas de error se guardan en el dispositivo. No se envían a ningún servidor.
 - Política de seguridad de contenido (CSP): solo carga archivos propios.
+
+¿Te ha servido? Deja una ⭐, ayuda a que otras personas la encuentren.
 
 ## Autora
 
