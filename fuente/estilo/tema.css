@@ -1,0 +1,76 @@
+/* TODO lo visual se cambia aquí: colores, letras, tamaños y esquinas.
+   light-dark(claro, oscuro): el primer valor es de día y el segundo, de noche.
+   Los nombres dicen para qué sirve cada color, así no hay que renombrarlos al cambiar de paleta.
+   Las imágenes están en imagenes/ y usan estos mismos colores.
+
+   Paleta: morado #4A2F86 · rosa #FF8FB3 · turquesa #2EC4B6 · noche #241A45 · crema #FFF8F6
+   Los demás tonos salen de esos cinco, aclarados u oscurecidos para que el texto se lea. */
+:root{
+  color-scheme:light dark;
+
+  /* Marca */
+  --principal:#12968a;
+  --principal-fuerte:#4a2f86;
+  --principal-texto:#e6dcff;
+  --accion:#ff8fb3;
+  --oscuro:#241a45;
+  --oscuro-2:#3d3068;
+  --claro:#fffaf7;
+  --blanco:#fffaf7;
+
+  /* Fondos y textos */
+  --fondo:light-dark(#fff8f6,#1a1334);
+  --texto:light-dark(#241a45,#fffaf7);
+  --texto-suave:light-dark(#655a80,#bfb3dc);
+  --superficie:light-dark(#f3eafb,#2b2150);
+  --borde:light-dark(#dccbee,#4d3f7d);
+  --enlace:light-dark(#4a2f86,#d9c9ff);
+  --marcador:light-dark(#ffc9da,#7d3459);
+  --posit:light-dark(#ffe9ef,#4a2546);
+
+  /* Ejemplos y curiosidades */
+  --ejemplo:#12968a;
+  --ejemplo-fondo:light-dark(#d6f3ef,#12474a);
+
+  /* Acierto y fallo */
+  --bien:light-dark(#0b6b54,#8fe6c4);
+  --bien-fondo:light-dark(#d3f3e6,#12493d);
+  --mal:light-dark(#a3283a,#ffb3ae);
+  --mal-fondo:light-dark(#ffe1df,#5a2030);
+
+  /* Código. Los acabados en -2 se usan sobre la línea resaltada */
+  --codigo-bien:#0b6b54;
+  --codigo-mal:#97283c;
+  --cod-palabra:#ff9dbd;  --cod-palabra-2:#ffdfe8;
+  --cod-texto:#9fe8c5;    --cod-texto-2:#fff0c9;
+  --cod-numero:#b9c9ff;   --cod-numero-2:#dcf6ff;
+  --cod-nota:#b5c2c4;     --cod-nota-2:#e6ecec;
+
+  /* Logo: el ajolote, su portátil y el símbolo </> */
+  --axo-cuerpo:#ff8fb3;
+  --axo-claro:#fff8f6;
+  --axo-linea:#241a45;
+  --axo-portatil:#2ec4b6;
+
+  /* Letras. Los tamaños respetan el que cada persona tenga en su móvil */
+  --letra:Figtree,system-ui,sans-serif;
+  --letra-codigo:"JetBrains Mono",ui-monospace,monospace;
+  --t-mini:.875rem;
+  --t-codigo:.9375rem;
+  --t-peq:1rem;
+  --t-base:1.0625rem;
+  --t-media:1.1875rem;
+  --t-titulo:1.4375rem;
+  --t-grande:1.75rem;
+  --t-enorme:2.25rem;
+
+  /* Formas y medidas */
+  --r-xs:8px;
+  --r-s:12px;
+  --r-m:16px;
+  --r-l:24px;
+  --ancho:640px;
+  --toque:48px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}

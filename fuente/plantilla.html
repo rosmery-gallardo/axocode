@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>AxoCode</title>
+{{cabecera}}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="estilo.css">
+</head><body><main>
+
+<section id="home" hidden>
+ <div class="front">
+  <div class="marca">{{imagen:logo}}<p>Axo<span>Code</span></p></div>
+  <header><h1 id="hi" tabindex="-1">Próxima parada</h1><p id="hisub"></p></header>
+  <div class="act"><div><button class="go" id="start"></button><div class="two"><button class="alt" id="rev"></button><button class="alt" id="cards">Tarjetas</button></div></div></div>
+ </div>
+ <div class="map"><h2>Tus líneas</h2><p id="sync" role="status">Guardado en este dispositivo</p><div id="stops"></div>
+  <button class="go" id="inst" hidden>Instalar en el móvil</button>
+  <p class="aviso">En camino: SQL, Python, Java y C#.</p><button class="alt" id="reps">Banderas</button><details id="bak"><summary>Copia de seguridad</summary><p>Copia tu progreso para guardarlo o llevarlo a otro aparato.</p><textarea id="code" rows="3" aria-label="Texto de la copia" placeholder="Pega aquí una copia para recuperarla"></textarea><div class="two"><button class="alt" id="copy">Copiar</button><button class="alt" id="paste">Recuperar</button></div><p id="cmsg" role="status"></p></details></div>
+</section>
+
+<section id="ride" hidden><h1 id="rt" class="vh" tabindex="-1"></h1>
+ <div class="top"><button id="exit" aria-label="Salir">{{imagen:cerrar}}</button><div class="road"><i id="bar"></i></div><span id="count"></span><button id="flag" aria-label="Avisar de un error en esta pregunta" hidden>{{imagen:bandera}}</button></div>
+ <div id="stage"></div><div class="foot" id="foot"></div>
+</section>
+</main>
+<template id="img-parada">{{imagen:parada}}</template>
+<script src="indice.js"></script><script src="reportes.js"></script><script src="app.js"></script>{{pie}}
+</body></html>
