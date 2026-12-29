@@ -15,6 +15,7 @@ const cab=claude?lee('fuente/cabecera-claude.html'):lee('fuente/cabecera-github.
 pon('index.html',lee('fuente/plantilla.html').replace('{{cabecera}}',()=>cab.trim()).replace('{{pie}}',claude?"<script>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap';document.head.append(l)}</script>":'<script src="pwa.js"></script>').replace(/\{\{imagen:(\w+)\}\}/g,(_,n)=>lee(`imagenes/${n}.svg`).trim()));
 if(!claude){
  for(const d of['fuentes','iconos'])fs.cpSync(d=='iconos'?'imagenes/iconos':'fuente/fuentes',path.join(D,d),{recursive:true,filter:f=>!f.endsWith('.css')});
+ fs.copyFileSync('imagenes/vista-previa.png',path.join(D,'vista-previa.png')); // imagen al compartir el enlace
  pon('.nojekyll','');pon('manifest.webmanifest',lee('fuente/manifest.json').replaceAll('{{color}}',color('principal-fuerte')));
  const F=['index.html','estilo.css','app.js','reportes.js','indice.js','pwa.js','manifest.webmanifest',...['l','fuentes','iconos'].flatMap(d=>fs.readdirSync(path.join(D,d)).map(f=>d+'/'+f))];
  const h=crypto.createHash('sha256');F.forEach(f=>h.update(fs.readFileSync(path.join(D,f))));const v=h.digest('hex').slice(0,10);

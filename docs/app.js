@@ -21,7 +21,7 @@ const save=(mv)=>{if(mv)S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringi
 const note=m=>{errs.push({t:Date.now(),m:String(m).slice(0,200)});errs.splice(0,errs.length-10)};
 addEventListener('error',e=>note(e.message));addEventListener('unhandledrejection',e=>note(e.reason?.message||e.reason));
 addEventListener('online',push);document.addEventListener('visibilitychange',push);
-const connect=async(n=0)=>{if(!self.claude?.use)return say('Guardado en este móvil');try{
+const connect=async(n=0)=>{if(!self.claude?.use)return say('Guardado en este dispositivo');try{
  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=user&&await user.id();
  if(!db||!id)return say('Guardado solo en este dispositivo','no');
  const r=db.doc('data/users/'+id+'/progreso'),s=await r.get();
